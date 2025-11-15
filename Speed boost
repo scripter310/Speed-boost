@@ -1,22 +1,50 @@
+loadstring([[
+-- Create ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "SpeedGui"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+-- Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 120)
+frame.Position = UDim2.new(0.5, -110, 0.5, -60)
+frame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+frame.Parent = gui
+
+-- TextBox
+local box = Instance.new("TextBox")
+box.Size = UDim2.new(0, 180, 0, 40)
+box.Position = UDim2.new(0, 20, 0, 10)
+box.PlaceholderText = "Enter Speed"
+box.Text = ""
+box.TextScaled = true
+box.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+box.TextColor3 = Color3.fromRGB(255, 255, 255)
+box.Parent = frame
+
+-- Apply Button
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 180, 0, 40)
+button.Position = UDim2.new(0, 20, 0, 65)
+button.Text = "Apply Speed"
+button.TextScaled = true
+button.BackgroundColor3 = Color3.fromRGB(100, 100, 255)
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.Parent = frame
+
+-- Script Logic
 local player = game.Players.LocalPlayer
-local character = player.Character or player.CharacterAdded:Wait()
-local humanoid = character:WaitForChild("Humanoid")
 
-local speedBox = script.Parent:WaitForChild("SpeedBox")
-local applyButton = script.Parent:WaitForChild("ApplyButton")
+local function setSpeed()
+    local char = player.Character or player.CharacterAdded:Wait()
+    local hum = char:WaitForChild("Humanoid")
+    local num = tonumber(box.Text)
 
-applyButton.MouseButton1Click:Connect(function()
-    local newSpeed = tonumber(speedBox.Text)
-
-    if newSpeed then
-        humanoid.WalkSpeed = newSpeed
-        print("Speed set to:", newSpeed)
-    else
-        warn("Invalid speed input.")
+    if num then
+        hum.WalkSpeed = num
     end
-end)
+end
 
--- Optional: update speed if player respawns
-player.CharacterAdded:Connect(function(char)
-    humanoid = char:WaitForChild("Humanoid")
-end)
+button.MouseButton1Click:Connect(setSpeed)
+]])
