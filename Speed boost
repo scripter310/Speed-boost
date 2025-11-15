@@ -1,0 +1,22 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local speedBox = script.Parent:WaitForChild("SpeedBox")
+local applyButton = script.Parent:WaitForChild("ApplyButton")
+
+applyButton.MouseButton1Click:Connect(function()
+    local newSpeed = tonumber(speedBox.Text)
+
+    if newSpeed then
+        humanoid.WalkSpeed = newSpeed
+        print("Speed set to:", newSpeed)
+    else
+        warn("Invalid speed input.")
+    end
+end)
+
+-- Optional: update speed if player respawns
+player.CharacterAdded:Connect(function(char)
+    humanoid = char:WaitForChild("Humanoid")
+end)
